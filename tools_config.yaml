@@ -1,0 +1,42 @@
+service:
+  name: "Snowflake MCP Server"
+  connection_name: "default"        # the name the server will try to use
+
+# connections:
+#   default:
+#     account: "ax49896.ap-south-1"    # your Snowflake account identifier
+#     user: "JUDGECONSULTING"        # service user
+#     password: "Amittrehan2345"
+#     role: "FIVETRAN_ROLE"
+#     warehouse: "FIVETRAN_WAREHOUSE"
+#     database: "LAKE_SAP"
+#     schema: "SAP_JK_SAPHANADB"
+#     authenticator: "snowflake"
+    # auth section - choose one and set the corresponding ENV vars
+    # auth:
+    #   method: "password"            # options: password | pat | private_key | oauth
+    #   password_env: "SNOWFLAKE_PASSWORD"   # store password in env var, don't hardcode
+
+other_services: # Set desired tool groups to True to enable tools for that group
+  object_manager: True # Perform basic operations against Snowflake's most common objects such as creation, dropping, updating, and more.
+  query_manager: True # Run LLM-generated SQL managed by user-configured permissions.
+  semantic_manager: True # Discover and query Snowflake Semantic Views and their components.
+sql_statement_permissions: # List SQL statements to explicitly allow (True) or disallow (False).
+  # - All: True # To allow everything, uncomment and set All: True.
+  - Alter: True
+  - Command: True
+  - Comment: True
+  - Commit: True
+  - Create: True
+  - Delete: True
+  - Describe: True
+  - Drop: True
+  - Insert: True
+  - Merge: True
+  - Rollback: True
+  - Select: True
+  - Transaction: True
+  - TruncateTable: True
+  - Unknown: True # To allow unknown or unmapped statement types, set Unknown: True.
+  - Update: True
+  - Use: True
